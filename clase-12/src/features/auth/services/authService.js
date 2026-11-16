@@ -1,4 +1,5 @@
 const SIMULATED_DELAY_MS = 3000;
+const SESSION_KEY = 'empanadas-admin';
 
 const DEMO_ADMIN = {
   email: 'admin@example.com',
@@ -19,5 +20,17 @@ export const loginAdmin = async ({ email, password }) => {
     throw new Error('Credenciales inválidas');
   }
 
-  return DEMO_ADMIN;
+  const admin = { email: DEMO_ADMIN.email, name: DEMO_ADMIN.name, role: DEMO_ADMIN.role };
+  sessionStorage.setItem(SESSION_KEY, JSON.stringify(admin));
+
+  return admin;
+};
+
+export const getCurrentAdmin = () => {
+  const stored = sessionStorage.getItem(SESSION_KEY);
+  return stored ? JSON.parse(stored) : null;
+};
+
+export const logoutAdmin = () => {
+  sessionStorage.removeItem(SESSION_KEY);
 };
