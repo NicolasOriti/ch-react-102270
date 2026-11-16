@@ -1,4 +1,4 @@
-import { useCartContext } from '../../context/CartContext';
+import { useCartContext } from '../../hooks/useCartContext';
 import CartEmpty from '../CartEmpty/CartEmpty';
 import CartItem from '../CartItem/CartItem';
 import CartSummary from '../CartSummary/CartSummary';

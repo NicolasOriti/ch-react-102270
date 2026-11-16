@@ -1,6 +1,6 @@
 import { BrowserRouter, Routes, Route } from 'react-router';
 
-import { CartProvider } from './features/cart/context/CartContext';
+import { CartProvider } from './features/cart/context/CartProvider';
 import MainLayout from './layout/MainLayout/MainLayout';
 
 import HomePage from './pages/HomePage/HomePage';

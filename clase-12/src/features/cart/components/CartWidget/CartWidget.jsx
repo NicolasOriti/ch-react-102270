@@ -1,4 +1,4 @@
-import { useCartContext } from '../../context/CartContext';
+import { useCartContext } from '../../hooks/useCartContext';
 import { Link } from 'react-router';
 
 import './CartWidget.css';

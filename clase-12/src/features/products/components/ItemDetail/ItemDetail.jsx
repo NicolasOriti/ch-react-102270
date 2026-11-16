@@ -2,7 +2,7 @@ import Card from '../../../../shared/components/Card/Card';
 import ItemCount from '../ItemCount/ItemCount';
 
 import './ItemDetail.css';
-import { useCartContext } from '../../../cart/context/CartContext';
+import { useCartContext } from '../../../cart/hooks/useCartContext';
 
 const ItemDetail = ({ item }) => {
   const { addItem } = useCartContext();
