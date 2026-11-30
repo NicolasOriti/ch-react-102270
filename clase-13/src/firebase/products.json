@@ -1,0 +1,86 @@
+[
+  {
+    "name": "Cyberpunk 2077",
+    "price": 59900,
+    "category": "rpg",
+    "stock": 14,
+    "image": "https://steamstatic.com"
+  },
+  {
+    "name": "God of War Ragnarök",
+    "price": 69900,
+    "category": "accion",
+    "stock": 9,
+    "image": "https://steamstatic.com"
+  },
+  {
+    "name": "The Legend of Zelda: Tears of the Kingdom",
+    "price": 74900,
+    "category": "aventura",
+    "stock": 7,
+    "image": "/images/games/zelda-totk.jpg"
+  },
+  {
+    "name": "Elden Ring",
+    "price": 64900,
+    "category": "rpg",
+    "stock": 18,
+    "image": "https://steamstatic.com"
+  },
+  {
+    "name": "Resident Evil 4 Remake",
+    "price": 49900,
+    "category": "accion",
+    "stock": 22,
+    "image": "https://steamstatic.com"
+  },
+  {
+    "name": "Red Dead Redemption 2",
+    "price": 54900,
+    "category": "aventura",
+    "stock": 16,
+    "image": "https://steamstatic.com"
+  },
+  {
+    "name": "Baldur's Gate 3",
+    "price": 62900,
+    "category": "rpg",
+    "stock": 11,
+    "image": "https://steamstatic.com"
+  },
+  {
+    "name": "DOOM Eternal",
+    "price": 34900,
+    "category": "accion",
+    "stock": 25,
+    "image": "https://steamstatic.com"
+  },
+  {
+    "name": "Hollow Knight",
+    "price": 19500,
+    "category": "aventura",
+    "stock": 35,
+    "image": "https://steamstatic.com"
+  },
+  {
+    "name": "The Witcher 3: Wild Hunt",
+    "price": 39900,
+    "category": "rpg",
+    "stock": 20,
+    "image": "https://steamstatic.com"
+  },
+  {
+    "name": "Devil May Cry 5",
+    "price": 32900,
+    "category": "accion",
+    "stock": 19,
+    "image": "https://steamstatic.com"
+  },
+  {
+    "name": "Uncharted: Legacy of Thieves Collection",
+    "price": 47900,
+    "category": "aventura",
+    "stock": 12,
+    "image": "https://steamstatic.com"
+  }
+]
