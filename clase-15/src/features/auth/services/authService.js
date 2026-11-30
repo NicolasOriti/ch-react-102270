@@ -1,36 +1,44 @@
-const SIMULATED_DELAY_MS = 3000;
-const SESSION_KEY = 'empanadas-admin';
+import {
+  createUserWithEmailAndPassword,
+  onAuthStateChanged,
+  signInWithEmailAndPassword,
+  signOut,
+} from 'firebase/auth';
 
-const DEMO_ADMIN = {
-  email: 'admin@example.com',
-  password: 'admin123',
-  name: 'El loco',
-  role: 'admin',
+import { auth } from '../../../firebase/config';
+
+const AUTH_ERROR_MESSAGES = {
+  'auth/email-already-in-use': 'Ya existe una cuenta con ese email',
+  'auth/invalid-email': 'El email no es válido',
+  'auth/weak-password': 'La contraseña debe tener al menos 6 caracteres',
+  'auth/invalid-credential': 'Email o contraseña incorrectos',
+  'auth/too-many-requests': 'Demasiados intentos. Probá de nuevo en unos minutos',
+  'auth/network-request-failed': 'Error de conexión. Revisá tu internet',
 };
 
-const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const toFriendlyError = (error) =>
+  new Error(AUTH_ERROR_MESSAGES[error.code] ?? 'Ocurrio un error. Intenta de nuevo');
 
-export const loginAdmin = async ({ email, password }) => {
-  await delay(SIMULATED_DELAY_MS);
+const withFriendlyErrors =
+  (fn) =>
+  async (...arg) => {
+    try {
+      return await fn(...args);
+    } catch (error) {
+      throw toFriendlyError(error);
+    }
+  };
 
-  const isValidAdmin =
-    email.trim().toLowerCase() === DEMO_ADMIN.email && password === DEMO_ADMIN.password;
+export const registerUser = withFriendlyErrors(async ({ email, password }) => {
+  const { user } = await createUserWithEmailAndPassword(auth, email.trim(), password);
+  return user;
+});
 
-  if (!isValidAdmin) {
-    throw new Error('Credenciales inválidas');
-  }
+export const loginUser = withFriendlyErrors(async ({ email, password }) => {
+  const { user } = await signInWithEmailAndPassword(auth, email.trim(), password);
+  return user;
+});
 
-  const admin = { email: DEMO_ADMIN.email, name: DEMO_ADMIN.name, role: DEMO_ADMIN.role };
-  sessionStorage.setItem(SESSION_KEY, JSON.stringify(admin));
+export const logoutUser = withFriendlyErrors(() => signOut(auth));
 
-  return admin;
-};
-
-export const getCurrentAdmin = () => {
-  const stored = sessionStorage.getItem(SESSION_KEY);
-  return stored ? JSON.parse(stored) : null;
-};
-
-export const logoutAdmin = () => {
-  sessionStorage.removeItem(SESSION_KEY);
-};
+export const subscribeToAuthChanges = (callback) => onAuthStateChanged(auth, callback);

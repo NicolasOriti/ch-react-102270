@@ -1,33 +1,38 @@
-const PRODUCTS_URL = '/data/products.json';
-const SIMULATED_DELAY_MS = 2000;
+import { collection, doc, getDoc, getDocs, query, where } from 'firebase/firestore';
+import { db } from '../../../firebase/config';
 
-const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const mapDoc = (snapshot) => ({ id: snapshot.id, ...snapshot.data() });
 
 export const getProducts = async (categoryId) => {
-  await delay(SIMULATED_DELAY_MS);
+  console.log('Antes de los productos');
+  const productsQuery = categoryId
+    ? query(collection(db, 'products'), where('categoryId', '==', categoryId))
+    : collection(db, 'products');
 
-  const response = await fetch(PRODUCTS_URL);
+  try {
+    const snapshot = await getDocs(productsQuery);
 
-  if (!response.ok) {
-    throw new Error(`No pudimos cargar los productos (HTTP: ${response.status})`);
+    console.log('Docs: ', snapshot);
+    return snapshot.docs.map(mapDoc);
+  } catch (error) {
+    console.log(error);
+    throw new Error(`No pudimos cargar los productos: ${error.message}`);
   }
-
-  const products = await response.json();
-
-  if (!categoryId) return products;
-
-  return products.filter((product) => product.categoryId === categoryId);
 };
 
-export const getProductById = async (id) => {
-  const products = await getProducts();
-  console.log('Este es el products in service, ', products);
+export const getProductById = async (productId) => {
+  let snapshot;
 
-  const product = products.find((p) => p.id == id);
+  try {
+    snapshot = await getDoc(doc(db, 'products', productId));
+  } catch (error) {
+    console.log(error);
+    throw new Error('No pudimos cargar el producto');
+  }
 
-  if (!product) {
+  if (!snapshot.exists()) {
     throw new Error('Producto no encontrado');
   }
 
-  return product;
+  return mapDoc(snapshot);
 };
